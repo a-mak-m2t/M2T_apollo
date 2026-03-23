@@ -1,0 +1,28 @@
+{
+  "camera": {
+    "focal_length": 800,
+    "pedestrian_height": 1.7,
+    "default_camera_id": 0
+  },
+  "safety": {
+    "warning_distance": 10.0,
+    "danger_distance": 5.0,
+    "emergency_distance": 2.0,
+    "vehicle_width": 1.8,
+    "reaction_time": 0.2
+  },
+  "detection": {
+    "model_type": "yolov8n.pt",
+    "confidence_threshold": 0.5,
+    "nms_threshold": 0.45
+  },
+  "tracking": {
+    "max_age": 30,
+    "min_hits": 3,
+    "iou_threshold": 0.3
+  },
+  "performance": {
+    "target_fps": 30,
+    "max_processing_time": 100
+  }
+}

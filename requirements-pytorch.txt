@@ -1,0 +1,13 @@
+# requirements-pytorch.txt
+# Application-specific packages for Ultralytics GPU base image
+
+# Extra OpenCV modules
+opencv-contrib-python-headless
+
+# Data and Tracking
+polars
+sort-tracker-py
+
+# GUI Libraries (Install via pip for Conda compatibility)
+PySide6
+PySide6-Addons
