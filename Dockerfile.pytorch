@@ -1,0 +1,50 @@
+# Dockerfile.pytorch
+
+# Use the official Ultralytics image with GPU support as the base.
+# Python location: /opt/conda/bin/python
+FROM ultralytics/ultralytics:latest
+
+# Set to non-interactive to avoid prompts
+ENV DEBIAN_FRONTEND=noninteractive
+
+# --- TSINGHUA MIRROR CONFIGURATION (APT) ---
+# Ultralytics is based on Ubuntu. We replace archive.ubuntu.com and security.ubuntu.com
+# RUN sed -i 's/archive.ubuntu.com/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list && \
+#     sed -i 's/security.ubuntu.com/mirrors.tuna.tsinghua.edu.cn/g' /etc/apt/sources.list
+
+# Install system-level shared libraries required by Qt (PySide6) and OpenCV.
+# Added 'libxcb-cursor0' to fix the Qt 6.5+ startup error.
+RUN apt-get update && apt-get install -y \
+    libgl1-mesa-glx \
+    libglib2.0-0 \
+    libxkbcommon-x11-0 \
+    libegl1 \
+    libopengl0 \
+    libdbus-1-3 \
+    fontconfig \
+    libx11-xcb1 \
+    libxcb-cursor0 \
+    libxcb-icccm4 \
+    libxcb-image0 \
+    libxcb-keysyms1 \
+    libxcb-randr0 \
+    libxcb-render-util0 \
+    libxcb-render0 \
+    libxcb-shape0 \
+    libxcb-shm0 \
+    libxcb-sync1 \
+    libxcb-util1 \
+    libxcb-xfixes0 \
+    libxcb-xinerama0 \
+    libxcb-xkb1 \
+    && rm -rf /var/lib/apt/lists/*
+
+# Set the working directory
+WORKDIR /app
+
+# Copy the updated requirements file
+COPY requirements-pytorch.txt ./requirements.txt
+
+# Install the Python packages into the Conda environment.
+# Using Tsinghua mirror for stability.
+RUN pip install --no-cache-dir --default-timeout=1000 -r requirements.txt -i https://pypi.tuna.tsinghua.edu.cn/simple

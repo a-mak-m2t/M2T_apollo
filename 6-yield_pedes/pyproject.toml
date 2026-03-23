@@ -1,0 +1,40 @@
+[build-system]
+requires = ["setuptools>=61.0.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "6-yield_pedes"
+version = "0.1.0"
+description = "Yield Pedestrians Module"
+readme = "README.md"
+requires-python = ">=3.8"
+
+dependencies = [
+    "opencv-python",
+    "opencv-contrib-python",
+    "torch",
+    "torchvision",
+    "numpy",
+    "matplotlib",
+    "polars",
+    "pyyaml",
+    "pillow",
+    "psutil",
+    "requests",
+    "scipy",
+    "ultralytics-thop",
+    "ultralytics",
+    "sort-tracker-py",
+    # GUI dependencies
+    "PySide6",
+    "PySide6-Addons"
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["lib*"]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.14.0",
+]
